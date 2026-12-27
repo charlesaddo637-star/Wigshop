@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env }) {
 
     // Retrieve the real product price from Supabase
     const productResponse = await fetch(
-      `${env.SUPABASE_URL}/rest/v1/products?id=eq.${encodeURIComponent(product_id)}&is_available=eq.true&select=id,name,price,currency`,
+      `${env.VITE_SUPABASE_URL}/rest/v1/products?id=eq.${encodeURIComponent(product_id)}&is_available=eq.true&select=id,name,price,currency`,
       {
         headers: {
           apikey: env.SUPABASE_SECRET_KEY,
@@ -56,7 +56,7 @@ export async function onRequestPost({ request, env }) {
 
     // Save pending order in Supabase
     const orderResponse = await fetch(
-      `${env.SUPABASE_URL}/rest/v1/orders`,
+      `${env.VITE_SUPABASE_URL}/rest/v1/orders`,
       {
         method: "POST",
         headers: {
