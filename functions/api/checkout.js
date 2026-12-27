@@ -103,8 +103,14 @@ export async function onRequestPost({ request, env }) {
     const payment = await paymentResponse.json();
 
     if (!paymentResponse.ok || !payment.status) {
-      throw new Error("Could not initialize payment.");
-    }
+  console.error("PAYSTACK ERROR:", payment);
+
+  throw new Error(
+    `Paystack error (${paymentResponse.status}): ${
+      payment.message || "Unknown payment error"
+    }`
+  );
+}
 
     return Response.json({
       success: true,
