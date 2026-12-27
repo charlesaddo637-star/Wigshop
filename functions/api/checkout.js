@@ -88,7 +88,8 @@ export async function onRequestPost({ request, env }) {
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`,
         },
         body: JSON.stringify({
           email: customer_email,
