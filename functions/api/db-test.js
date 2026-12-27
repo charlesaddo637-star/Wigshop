@@ -11,7 +11,8 @@ export async function onRequestGet({env}){
         return Response.json({
             success:false,
             message:"Supabase connection failed",
-            status:response.status
+            status:response.status,
+            debug: response.statusText
         },{ status : 500 });
     }
     return Response.json({

@@ -113,9 +113,11 @@ export async function onRequestPost({ request, env }) {
     });
 
   } catch (error) {
-    return Response.json({
-      success: false,
-      message: "Checkout could not be completed."
-    }, { status: 500 });
-  }
+  console.error("CHECKOUT ERROR:", error);
+
+  return Response.json({
+    success: false,
+    message: "Checkout could not be completed.",
+    debug: error.message
+  }, { status: 500 });
 }
