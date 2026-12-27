@@ -111,7 +111,7 @@ export async function onRequestPost({ request, env }) {
 
     // Find the matching order
     const orderResponse = await fetch(
-      `${env.VITE_SUPABASE_URL}/rest/v1/orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,amount,currency,payment_status`,
+      `${env.VITE_SUPABASE_URL}/rest/v1/orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,amount,currency,payment_status,customer_email`,
       {
         headers: {
           apikey: env.SUPABASE_SECRET_KEY
@@ -133,12 +133,13 @@ export async function onRequestPost({ request, env }) {
 
     // Check that the payment matches the order
     if (
-      transaction.amount !== order.amount ||
-      transaction.currency !== order.currency
-    ) {
-      console.error("Payment amount or currency mismatch:", reference);
-      return Response.json({ received: true });
-    }
+  transaction.amount !== order.amount ||
+  transaction.currency !== order.currency ||
+  transaction.customer?.email?.toLowerCase() !== order.customer_email.toLowerCase()
+) {
+  console.error("Payment details mismatch:", reference);
+  return Response.json({ received: true });
+}
 
     // Avoid processing an already-paid order
     if (order.payment_status === "paid") {
@@ -152,7 +153,8 @@ export async function onRequestPost({ request, env }) {
         method: "PATCH",
         headers: {
           apikey: env.SUPABASE_SECRET_KEY,
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "Prefer": "return=representation" 
         },
         body: JSON.stringify({
           payment_status: "paid"
@@ -163,6 +165,11 @@ export async function onRequestPost({ request, env }) {
     if (!updateResponse.ok) {
       throw new Error("Could not update order.");
     }
+    const updatedOrders = await updateResponse.json();
+
+if (!updatedOrders.length) {
+  throw new Error("Order was not updated.");
+}
 
     return Response.json({
       received: true,

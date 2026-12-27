@@ -1,0 +1,121 @@
+
+.payment-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(ellipse at top, #451022 0%, #1b0b11 48%, #090809 100%);
+  font-family: inherit;
+}
+
+.payment-card {
+  width: 100%;
+  max-width: 490px;
+  padding: 60px 38px;
+  text-align: center;
+  background: linear-gradient(145deg, #1c1719, #100d0e);
+  border: 1px solid rgba(198, 163, 106, 0.3);
+  border-radius: 4px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
+}
+
+.payment-brand {
+  margin-bottom: 45px;
+  color: #d0ad78;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 9px;
+}
+
+.payment-icon {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30px;
+  border: 1px solid rgba(198, 163, 106, 0.55);
+  border-radius: 50%;
+  font-size: 32px;
+}
+
+.payment-icon.success {
+  color: #d0ad78;
+  background: #350c1c;
+}
+
+.payment-icon.pending {
+  color: #d0ad78;
+  background: #21151a;
+}
+
+.payment-icon.error {
+  color: #e0a19a;
+  background: #301116;
+}
+
+.payment-card h1 {
+  margin-bottom: 16px;
+  color: #f4e9df;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.payment-card p {
+  max-width: 340px;
+  margin: 0 auto;
+  color: #b7a8a5;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.payment-button {
+  width: 100%;
+  margin-top: 38px;
+  padding: 17px 24px;
+  border: 1px solid #c6a36a;
+  border-radius: 2px;
+  background: #4a1024;
+  color: #f2dfc2;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.payment-button:hover {
+  background: #c6a36a;
+  color: #140d0e;
+}
+
+.payment-spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 30px;
+  border: 2px solid rgba(198, 163, 106, 0.2);
+  border-top-color: #c6a36a;
+  border-radius: 50%;
+  animation: payment-spin 0.9s linear infinite;
+}
+
+@keyframes payment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .payment-card {
+    padding: 48px 25px;
+  }
+
+  .payment-card h1 {
+    font-size: 27px;
+  }
+}
+

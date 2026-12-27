@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import PaymentSuccess from './success/PaymentSuccess.jsx'
 import BenefitsBar from './components/BenefitsBar/BenefitsBar.jsx'
 import CategoryStrip from './components/CategoryStrip/CategoryStrip.jsx'
 import CheckoutDialog from './components/CheckoutDialog/CheckoutDialog.jsx'
@@ -12,6 +13,7 @@ import ThankYouBanner from './components/ThankYouBanner/ThankYouBanner.jsx'
 
 function App() {
   const [search, setSearch] = useState('')
+  const isPaymentSuccess = window.location.pathname === '/payment-success'
   const [selectedCategory, setSelectedCategory] = useState('All Products')
   const [favourites, setFavourites] = useState([])
   const [cart, setCart] = useState([])
@@ -42,7 +44,9 @@ function App() {
       return quantity > 0 ? [{ ...item, quantity }] : []
     }))
   }
-
+  if (isPaymentSuccess) {
+  return <PaymentSuccess />
+}
   return (
     <div className="storefront">
       <Header

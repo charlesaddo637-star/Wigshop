@@ -15,6 +15,7 @@ export const categories = [
 export const products = [
   {
     id: 1,
+    supabaseId:'42d09126-8fff-4754-98ba-5e06dc3f9cf7',
     name: 'Body Wave Lace Front Wig',
     categories: ['Wigs', 'Lace Front', 'Human Hair'],
     price: 850,
