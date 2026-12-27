@@ -1,7 +1,11 @@
 .storefront {
   min-height: 100vh;
   overflow: hidden;
-  background: var(--wine-deep);
+  background:
+    radial-gradient(ellipse at 8% 14%, rgba(215, 181, 95, 0.1), transparent 27%),
+    radial-gradient(ellipse at 91% 62%, rgba(92, 26, 54, 0.5), transparent 34%),
+    repeating-linear-gradient(135deg, transparent 0 86px, rgba(215, 181, 95, 0.025) 87px 88px, transparent 89px 174px),
+    var(--wine-deep);
   color: var(--gold);
 }
 /* Respect users who prefer reduced motion */

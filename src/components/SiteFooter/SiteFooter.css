@@ -29,6 +29,12 @@
   gap: 7px;
 }
 
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
 .footer-inner a:not(.brand) {
   color: var(--gold);
   text-decoration: none;

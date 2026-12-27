@@ -40,7 +40,7 @@ function CheckoutDialog({ open, cartItems, itemCount, total, onClose, onUpdateQu
     >
       <div className="cart-dialog-header">
         <div>
-          <p className="cart-dialog-eyebrow">CHÉRI CHECKOUT</p>
+          <p className="cart-dialog-eyebrow">CHÈRI CHECKOUT</p>
           <h2 id="checkout-title">Your Shopping Bag</h2>
           <p>{itemCount} {itemCount === 1 ? 'item' : 'items'}</p>
         </div>
@@ -54,6 +54,23 @@ function CheckoutDialog({ open, cartItems, itemCount, total, onClose, onUpdateQu
         </button>
       </div>
       <div className="cart-dialog-body">
+        <section className="checkout-customer" aria-labelledby="checkout-customer-title">
+          <h3 id="checkout-customer-title">Your contact details</h3>
+          <div className="checkout-customer-fields">
+            <label className="checkout-customer-field">
+              <span>Full name</span>
+              <input type="text" name="customer-name" autoComplete="name" />
+            </label>
+            <label className="checkout-customer-field">
+              <span>Email</span>
+              <input type="email" name="customer-email" autoComplete="email" />
+            </label>
+            <label className="checkout-customer-field checkout-customer-phone">
+              <span>Phone number</span>
+              <input type="tel" name="customer-phone" autoComplete="tel" />
+            </label>
+          </div>
+        </section>
         {cartItems.length > 0
           ? <div className="cart-items">
             {cartItems.map(({ product, quantity }) => (
