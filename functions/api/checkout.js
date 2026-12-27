@@ -121,3 +121,4 @@ export async function onRequestPost({ request, env }) {
     debug: error.message
   }, { status: 500 });
 }
+}
