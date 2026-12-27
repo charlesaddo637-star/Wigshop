@@ -1,0 +1,149 @@
+.our-products-section {
+  max-width: 1030px;
+  padding: 40px 30px 22px;
+  margin: 0 auto;
+}
+
+.ornament-heading {
+  margin: 0 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ornament-heading > span {
+  width: min(18%, 200px);
+  height: 1px;
+  background: var(--gold);
+}
+
+.ornament-heading h2 {
+  margin: 0;
+  padding: 8px 21px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--wine-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.product-highlights {
+  border: 1px solid var(--gold);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-highlight {
+  min-height: 142px;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--gold);
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.product-highlight + .product-highlight {
+  border-left: 1px solid var(--gold);
+}
+
+.product-highlight:hover {
+  background: rgba(215, 181, 95, 0.08);
+}
+
+.product-highlight-icon {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.product-highlight-copy {
+  flex: 1 1 auto;
+  display: grid;
+  gap: 5px;
+}
+
+.product-highlight-copy strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.product-highlight-copy > span {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.product-highlight-copy em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+}
+
+.product-highlight-arrow {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  .our-products-section {
+    padding: 32px 16px 16px;
+  }
+
+  .product-highlight {
+    min-height: 128px;
+    padding: 14px;
+    gap: 11px;
+  }
+
+  .product-highlight-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .product-highlight-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .product-highlight-copy strong {
+    font-size: 13px;
+  }
+
+  .product-highlight-copy > span,
+  .product-highlight-copy em {
+    font-size: 10px;
+  }
+
+  .product-highlight-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .product-highlight {
+    min-height: 108px;
+  }
+
+  .product-highlight + .product-highlight {
+    border-top: 1px solid var(--gold);
+    border-left: 0;
+  }
+
+  .product-highlight-copy strong {
+    font-size: 14px;
+  }
+}

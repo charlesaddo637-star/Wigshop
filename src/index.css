@@ -1,0 +1,50 @@
+:root {
+  --wine: #4c1630;
+  --wine-deep: #2b0918;
+  --gold: #d7b55f;
+  --gold-dark: var(--gold);
+  --ink: var(--wine-deep);
+  --surface: var(--gold);
+  color: var(--wine-deep);
+  background: var(--surface);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--gold);
+  background: var(--wine);
+}

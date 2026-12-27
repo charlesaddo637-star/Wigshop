@@ -1,0 +1,66 @@
+.brand {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--gold);
+  stroke: var(--wine-deep);
+  stroke-width: 1.1px;
+  stroke-linecap: round;
+}
+
+.brand-copy {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+
+.brand-copy strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.brand-copy small {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 1050px) {
+  .brand-copy strong {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .brand-mark {
+    width: 34px;
+    height: 37px;
+  }
+
+  .brand-copy strong {
+    font-size: 21px;
+  }
+
+  .brand-copy small {
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+}

@@ -1,0 +1,18 @@
+.storefront {
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--wine-deep);
+  color: var(--gold);
+}
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}

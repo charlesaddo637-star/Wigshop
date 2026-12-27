@@ -1,0 +1,60 @@
+.benefits-bar {
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  background: var(--wine);
+}
+
+.benefits-inner {
+  min-height: 76px;
+  max-width: 1130px;
+  padding: 10px 30px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--gold);
+  text-align: center;
+}
+
+.benefit-item + .benefit-item {
+  border-left: 1px solid var(--gold);
+}
+
+.benefit-item strong {
+  max-width: 150px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .benefits-inner {
+    min-height: 0;
+    padding: 8px 12px;
+    grid-template-columns: 1fr;
+  }
+
+  .benefit-item {
+    min-height: 43px;
+    justify-content: flex-start;
+    padding: 0 10px;
+    text-align: left;
+  }
+
+  .benefit-item + .benefit-item {
+    border-top: 1px solid var(--gold);
+    border-left: 0;
+  }
+
+  .benefit-item strong {
+    max-width: none;
+  }
+}

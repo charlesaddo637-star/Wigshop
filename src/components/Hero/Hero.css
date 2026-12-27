@@ -1,0 +1,223 @@
+.hero-section {
+  position: relative;
+  min-height: 460px;
+  padding: 42px 20px 48px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(215, 181, 95, 0.14), transparent 48%),
+    repeating-linear-gradient(115deg, var(--wine-deep) 0 20%, var(--wine) 30%, var(--wine-deep) 45%);
+}
+
+.hero-section::before,
+.hero-section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-section::before {
+  inset: -30%;
+  background: linear-gradient(112deg, transparent 37%, rgba(215, 181, 95, 0.06) 49%, transparent 62%);
+  transform: rotate(-8deg);
+}
+
+.hero-section::after {
+  inset: 18px;
+  border: 1px solid rgba(215, 181, 95, 0.44);
+}
+
+.hero-copy {
+  width: min(100%, 760px);
+  color: var(--gold);
+}
+
+.hero-crest {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 5px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+}
+
+.hero-brand {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 35px;
+  letter-spacing: 5px;
+  line-height: 1;
+}
+
+.hero-brand span {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.eyebrow {
+  margin: 14px 0 12px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.hero-rule {
+  width: min(100%, 490px);
+  height: 1px;
+  margin: 0 auto 18px;
+  display: block;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero-intro {
+  margin: 0 0 2px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  letter-spacing: 3px;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(43px, 7.6vw, 82px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 0.98;
+}
+
+.hero-script {
+  margin: 3px 0 10px;
+  color: var(--gold);
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(35px, 5vw, 56px);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.hero-script span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12em;
+  font-style: normal;
+}
+
+.hero-description {
+  max-width: 490px;
+  margin: 0 auto;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  margin-top: 21px;
+  display: flex;
+  justify-content: center;
+}
+
+.button {
+  min-height: 39px;
+  padding: 0 18px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  color: var(--wine-deep);
+  background: var(--gold);
+}
+
+.button-primary:hover {
+  color: var(--gold);
+  background: var(--wine);
+}
+
+@media (max-width: 760px) {
+  .hero-section {
+    min-height: 440px;
+    padding: 40px 25px;
+  }
+
+  .hero-section::after {
+    inset: 12px;
+  }
+
+  .hero-brand {
+    font-size: 30px;
+  }
+
+  .hero-brand span {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(40px, 11vw, 64px);
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .hero-intro {
+    font-size: 22px;
+  }
+
+  .hero-script {
+    font-size: clamp(35px, 9vw, 48px);
+  }
+
+  .hero-description {
+    max-width: 430px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    min-height: 416px;
+    padding-inline: 20px;
+  }
+
+  .hero-brand {
+    font-size: 27px;
+  }
+
+  .hero-copy h1 {
+    font-size: 40px;
+    letter-spacing: 1px;
+  }
+
+  .hero-script {
+    font-size: 35px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+}

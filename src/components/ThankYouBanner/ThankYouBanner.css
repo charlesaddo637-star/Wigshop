@@ -1,0 +1,21 @@
+.thank-you-banner {
+  padding: 16px 20px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  background: var(--gold);
+  color: var(--wine-deep);
+  text-align: center;
+}
+
+.thank-you-banner strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 2.5vw, 20px);
+  letter-spacing: 0.5px;
+}
+
+.thank-you-banner span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+}
